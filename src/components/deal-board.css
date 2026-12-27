@@ -282,3 +282,82 @@
 @media (prefers-reduced-motion: reduce) {
   .board-refresh { transition: none !important; }
 }
+
+/* taofai 式编辑版式：暖纸底、大标题、统计行、栏目块、渐变大字报封面卡。 */
+.perk-board{
+  --background:#faf6ee; --foreground:#1c1917; --card:#fffdf8;
+  --primary:#ea580c; --primary-foreground:#fff;
+  --secondary:#f3ead9; --secondary-foreground:#57534e;
+  --muted:#f6efe2; --muted-foreground:#78716c;
+  --border:#e7dcc8; --input:#e7dcc8; --ring:#ea580c;
+  --accent:#ea580c; --accent-strong:#c2410c; --accent-soft:#ffedd5;
+  --radius:24px;
+  background:
+    radial-gradient(900px 420px at 85% -80px,#ffedd5 0,transparent 60%),
+    radial-gradient(700px 380px at -10% 0,#dbeafe 0,transparent 55%),
+    var(--background);
+}
+.demo-shell{max-width:1200px;padding:0 24px 56px}
+.demo-header{min-height:68px;margin-bottom:0;border-bottom:0}
+.demo-brand{font-size:24px;font-weight:900;letter-spacing:-.5px}
+.demo-brand svg{color:var(--accent)}
+.taofai-hero{padding:44px 0 30px;border-bottom:1px solid var(--border)}
+.taofai-eyebrow{margin:0 0 18px;color:var(--accent-strong);font-size:13px;font-weight:700;letter-spacing:.04em}
+.taofai-eyebrow::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e22}
+.taofai-slogan{margin:0;font-size:clamp(42px,7vw,76px);line-height:1.08;font-weight:900;letter-spacing:-2px}
+.taofai-slogan span{color:var(--accent)}
+.taofai-intro{max-width:760px;margin:20px 0 0;color:var(--secondary-foreground);font-size:17px;line-height:1.8}
+.taofai-search{display:flex;align-items:center;gap:10px;max-width:680px;margin-top:28px;padding:6px 6px 6px 18px;background:#fff;border:1px solid var(--border);border-radius:999px;box-shadow:0 10px 30px #92400e14}
+.taofai-search svg{flex-shrink:0;color:var(--muted-foreground)}
+.taofai-search input{flex:1;min-width:0;height:44px;border:0;outline:0;background:transparent;font-size:16px;color:var(--foreground)}
+.taofai-stats{display:flex;flex-wrap:wrap;gap:14px 44px;margin:30px 0 0}
+.taofai-stats div{display:flex;align-items:baseline;gap:8px}
+.taofai-stats dt strong{font-size:26px;font-weight:900;letter-spacing:-.5px}
+.taofai-stats dd{margin:0;color:var(--muted-foreground);font-size:13px}
+.taofai-categories{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:30px}
+.taofai-categories-label{align-self:center;margin-right:4px;font-weight:800}
+.taofai-category-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 16px;background:var(--card);border:1px solid var(--border);border-radius:16px;color:var(--foreground);text-align:left}
+.taofai-category-tile strong{font-size:15px}
+.taofai-category-tile span{color:var(--muted-foreground);font-size:12px}
+.taofai-category-tile:hover{border-color:var(--accent)}
+.taofai-category-tile[aria-pressed="true"]{background:#1c1917;border-color:#1c1917;color:#fff}
+.taofai-category-tile[aria-pressed="true"] span{color:#d6d3d1}
+.board-alert-strip{margin-top:18px;border-radius:16px;background:#fff8ec}
+.demo-layout{grid-template-columns:248px minmax(0,1fr);gap:36px;margin-top:28px}
+.demo-sidebar{padding:4px 0;background:transparent;border:0;border-radius:0}
+.demo-sidebar-head h2{font-size:18px;font-weight:900}
+.demo-filter-group h3,.board-status h3{color:var(--foreground);font-size:13px;font-weight:800}
+.perk-board .demo-pill{background:var(--card)}
+.perk-board .demo-pill[aria-pressed="true"]{background:#1c1917;border-color:#1c1917;color:#fff}
+.taofai-section-title{margin:0;font-size:30px;font-weight:900;letter-spacing:-1px}
+.demo-cards{gap:24px}
+.demo-deal{padding:0;overflow:hidden;border-radius:24px;box-shadow:0 12px 32px #92400e10}
+.demo-deal>*:not(.deal-cover){margin-inline:24px}
+.demo-deal>.deal-actions{margin-bottom:24px}
+.deal-cover{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:150px;padding:18px 22px;color:#fff;background:linear-gradient(135deg,#2563eb,#0ea5e9)}
+.deal-cover[data-category="免费白嫖"]{background:linear-gradient(135deg,#7c3aed,#2563eb)}
+.deal-cover[data-category="限免"]{background:linear-gradient(135deg,#0f766e,#06b6d4)}
+.deal-cover[data-category="低价优惠"]{background:linear-gradient(135deg,#ea580c,#f59e0b)}
+.deal-cover[data-category="会员订阅"]{background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.deal-cover[data-category="游戏"]{background:linear-gradient(135deg,#db2777,#7c3aed)}
+.deal-cover[data-category="其他"]{background:linear-gradient(135deg,#57534e,#a8a29e)}
+.deal-cover-brand{position:absolute;top:14px;left:22px;font-size:12px;font-weight:800;letter-spacing:.06em;opacity:.92}
+.deal-cover-tag{position:absolute;top:14px;right:22px;max-width:55%;padding:3px 10px;border:1px solid #ffffff66;border-radius:999px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deal-cover strong{font-size:34px;line-height:1.15;font-weight:900;letter-spacing:-1px}
+.deal-cover-sub{font-size:13px;opacity:.92}
+.deal-heading{margin-top:20px}
+.deal-summary{border:0;background:transparent;padding:0}
+.deal-summary p{-webkit-line-clamp:3;min-height:0}
+.perk-board [data-slot="button"]{border-radius:999px}
+.board-refresh{border-radius:999px}
+@media (max-width:760px){
+  .demo-shell{padding:0 16px 40px}
+  .taofai-hero{padding:28px 0 24px}
+  .taofai-slogan{letter-spacing:-1px}
+  .taofai-intro{font-size:15px}
+  .taofai-stats{gap:10px 24px}
+  .taofai-stats dt strong{font-size:21px}
+  .demo-deal>*:not(.deal-cover){margin-inline:18px}
+  .deal-cover{min-height:128px}
+  .deal-cover strong{font-size:28px}
+}

@@ -272,6 +272,30 @@ export function DealBoard({ initial, authEnabled = false }: { initial: BoardStat
           </div>
         </header>
 
+        <section className="taofai-hero" aria-label="概览">
+          <p className="taofai-eyebrow">每日滚动抓取运行中 · 全站 {board.activeCount} 条线索{board.lastUpdatedLabel ? ` · 更新于 ${board.lastUpdatedLabel} 北京时间` : ""}</p>
+          <h1 className="taofai-slogan">先看原文，<span>再决定领不领。</span></h1>
+          <p className="taofai-intro">聚合公开订阅源里的免费额度、试用与优惠线索：每条标来源、分类与到期时间，点开原文核对条件。线索未经逐条核实，不保证仍有效或能领取。</p>
+          <form className="taofai-search" role="search" onSubmit={(event) => event.preventDefault()}>
+            <label className="sr-only" htmlFor="hero-search">搜索线索</label>
+            <Search aria-hidden="true" />
+            <input id="hero-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索资源、工具或关键词…" />
+          </form>
+          <dl className="taofai-stats">
+            <div><dt><strong>{board.activeCount} 条</strong></dt><dd>已收录线索</dd></div>
+            <div><dt><strong>{board.newCount} 条</strong></dt><dd>本轮新增</dd></div>
+            <div><dt><strong>{board.sourceHealth.ok}/{board.sourceHealth.total}</strong></dt><dd>来源抓取正常</dd></div>
+          </dl>
+          <nav className="taofai-categories" aria-label="按栏目找">
+            <span className="taofai-categories-label">按栏目找</span>
+            {CATEGORIES.map((item) => (
+              <button key={item} type="button" className="taofai-category-tile" aria-pressed={category === item} onClick={() => setCategory(category === item ? "all" : item)}>
+                <strong>{item}</strong><span>{categoryCounts.get(item) ?? 0} 条</span>
+              </button>
+            ))}
+          </nav>
+        </section>
+
         <div className="board-alert-strip" data-testid="alerts" aria-live="polite">
           <span className="board-lead-note" data-testid="lead-note"><ShieldCheck aria-hidden="true" />公开订阅源线索聚合，只表示抓到了这条线索；未核实活动是否仍有效、领取条件或能否领取。</span>
           {alerts.map((alert) => <p key={alert.testId} className="board-alert" role={alert.role} data-testid={alert.testId}>{alert.text}</p>)}
@@ -339,7 +363,7 @@ export function DealBoard({ initial, authEnabled = false }: { initial: BoardStat
 
           <main className="demo-content" data-testid="content">
             <div className="demo-results-heading" data-testid="results-heading">
-              <h1>信息列表</h1>
+              <h2 className="taofai-section-title">最新线索</h2>
               <span className="board-results-count" role="status" data-testid="visible-count">{visible.length} 条线索</span>
               {hiddenOtherCount > 0 ? (
                 <span className="board-hidden-note" role="status" data-testid="hidden-note">已隐藏 {hiddenOtherCount} 条「其他」线索</span>
@@ -409,6 +433,12 @@ function Pill({ pressed, onClick, children, testId }: { pressed: boolean; onClic
 function DealCard({ deal, claimed, favorite, onClaim, onFavorite }: { deal: DealDTO; claimed: boolean; favorite: boolean; onClaim: () => void; onFavorite: () => void }) {
   return (
     <article className="demo-deal" data-claimed={claimed ? "true" : "false"} data-new={deal.isNew ? "true" : "false"} data-testid="deal-card" aria-label={deal.title}>
+      <div className="deal-cover" data-category={deal.category} aria-hidden="true">
+        <span className="deal-cover-brand">PerkRadar</span>
+        <span className="deal-cover-tag">{deal.category} · {deal.sourceName}</span>
+        <strong>{deal.isNew ? "本轮新增" : deal.category}</strong>
+        <span className="deal-cover-sub">{deal.expiresLabel ? `到期 ${deal.expiresLabel}` : deal.publishedLabel ? `发布 ${deal.publishedLabel}` : "打开原文核对条件"}</span>
+      </div>
       <div className="deal-heading">
         <h2 data-testid="deal-title">{deal.title}</h2>
         <Button variant="ghost" className="demo-favorite" size="icon" data-testid="favorite" aria-label={`${favorite ? "取消收藏" : "收藏"}：${deal.title}`} aria-pressed={favorite} onClick={onFavorite}>
