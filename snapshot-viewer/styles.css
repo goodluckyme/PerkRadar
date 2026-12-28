@@ -83,3 +83,25 @@ body.perk-board { margin: 0; }
   .snapshot-sidebar { grid-template-columns: minmax(0, 1fr); }
   .snapshot-status-heading { flex-direction: column; }
 }
+
+/* taofai 编辑版式在快照页的落地：hero/栏目/封面样式来自 deal-board.css，这里只补快照结构差异。 */
+.snapshot-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.snapshot-shell { max-width: 1200px; padding: 0 24px; }
+.snapshot-header { min-height: 68px; margin-bottom: 0; border-bottom: 0; }
+.snapshot-brand { font-size: 24px; font-weight: 900; }
+.snapshot-layout { grid-template-columns: 248px minmax(0, 1fr); gap: 36px; margin-top: 28px; }
+.snapshot-sidebar { padding: 4px 0; border: 0; border-radius: 0; background: transparent; }
+.snapshot-sidebar-heading h2 { font-size: 18px; font-weight: 900; }
+.snapshot-status { padding: 0 0 4px; border: 0; border-radius: 0; background: transparent; }
+.snapshot-list { gap: 24px; }
+.snapshot-item { padding: 0; overflow: hidden; border-radius: 24px; box-shadow: 0 12px 32px #92400e10; }
+.snapshot-item > *:not(.deal-cover) { margin-inline: 24px; }
+.snapshot-item > h2 { margin-top: 20px; }
+.snapshot-item > .snapshot-item-actions { margin-bottom: 24px; }
+.snapshot-item[data-claimed="true"] .deal-cover { filter: saturate(.35); }
+.snapshot-empty { border-radius: 24px; }
+@media (max-width: 700px) {
+  .snapshot-shell { padding: 0 16px; }
+  .snapshot-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .snapshot-sidebar { padding: 0; }
+}

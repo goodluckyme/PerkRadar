@@ -15,6 +15,23 @@
       <a class="snapshot-brand" href="./">PerkRadar<span>公开快照</span></a>
       <span class="snapshot-edition">只读数据 · 本地收藏</span>
     </header>
+    <section class="taofai-hero" aria-label="概览">
+      <p class="taofai-eyebrow" id="hero-eyebrow">公开快照 · 正在读取线索…</p>
+      <h1 class="taofai-slogan">先看原文，<span>再决定领不领。</span></h1>
+      <p class="taofai-intro">聚合公开订阅源里的免费额度、试用与优惠线索：每条标来源、分类与到期时间，点开原文核对条件。线索未经逐条核实，不保证仍有效或能领取。</p>
+      <form class="taofai-search" role="search">
+        <label class="snapshot-sr-only" for="hero-q">搜索线索</label>
+        <input id="hero-q" type="search" placeholder="搜索资源、工具或关键词…" autocomplete="off" maxlength="300">
+      </form>
+      <dl class="taofai-stats">
+        <div><dt><strong id="stat-total">— 条</strong></dt><dd>已收录线索</dd></div>
+        <div><dt><strong id="stat-new">— 条</strong></dt><dd>本轮新增</dd></div>
+        <div><dt><strong id="stat-sources">—</strong></dt><dd>来源抓取正常</dd></div>
+      </dl>
+      <nav class="taofai-categories" id="hero-categories" aria-label="按栏目找">
+        <span class="taofai-categories-label">按栏目找</span>
+      </nav>
+    </section>
     <div class="snapshot-layout">
       <aside class="snapshot-sidebar" aria-label="筛选线索">
         <div class="snapshot-sidebar-heading"><h2>筛选</h2><button id="reset" class="snapshot-text-button" type="button">重置</button></div>
@@ -27,7 +44,7 @@
       </aside>
       <main class="snapshot-main">
         <section class="snapshot-status" aria-label="抓取状态">
-          <div class="snapshot-status-heading"><h1>优惠线索</h1><button id="retry" class="snapshot-button" type="button">重新读取快照</button></div>
+          <div class="snapshot-status-heading"><h2 class="taofai-section-title">最新线索</h2><button id="retry" class="snapshot-button" type="button">重新读取快照</button></div>
           <p id="meta" role="status" aria-live="polite">正在读取公开快照…</p>
           <p id="warning" class="snapshot-warning" role="status" hidden></p>
           <p id="storage-warning" class="snapshot-warning" role="status" hidden></p>

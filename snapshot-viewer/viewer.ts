@@ -11,6 +11,9 @@ function elements(root: HTMLElement) {
     onlyNew: get<HTMLInputElement>("onlyNew"), onlyFavorites: get<HTMLInputElement>("onlyFav"), showAll: get<HTMLInputElement>("showAll"), reset: get<HTMLButtonElement>("reset"),
     retry: get<HTMLButtonElement>("retry"), meta: get("meta"), warning: get("warning"), storageWarning: get("storage-warning"),
     failureDetails: get<HTMLDetailsElement>("failure-details"), failureSummary: get("failure-summary"), failures: get("failures"), count: get("count"), list: get("list"),
+    heroQuery: root.querySelector<HTMLInputElement>("#hero-q"), heroEyebrow: root.querySelector<HTMLElement>("#hero-eyebrow"),
+    statTotal: root.querySelector<HTMLElement>("#stat-total"), statNew: root.querySelector<HTMLElement>("#stat-new"), statSources: root.querySelector<HTMLElement>("#stat-sources"),
+    heroCategories: root.querySelector<HTMLElement>("#hero-categories"),
   };
 }
 
@@ -89,6 +92,16 @@ export function mountSnapshotViewer(root: HTMLElement): () => void {
     const claimed = personal.claimed.includes(deal.canonicalUrl);
     const favorite = personal.favorites.includes(deal.canonicalUrl);
     card.dataset.claimed = String(claimed);
+    const cover = node("div", "deal-cover");
+    cover.dataset.category = deal.category;
+    cover.setAttribute("aria-hidden", "true");
+    cover.append(
+      node("span", "deal-cover-brand", "PerkRadar"),
+      node("span", "deal-cover-tag", `${deal.category} · ${deal.sourceName}`),
+      node("strong", "", deal.isNew ? "本轮新增" : deal.category),
+      node("span", "deal-cover-sub", deal.expiresLabel ? `到期 ${deal.expiresLabel}` : deal.publishedLabel ? `发布 ${deal.publishedLabel}` : "打开原文核对条件"),
+    );
+    card.append(cover);
     const title = node("h2", "");
     const link = node("a", "", deal.title);
     link.href = deal.url;
@@ -132,6 +145,27 @@ export function mountSnapshotViewer(root: HTMLElement): () => void {
     return state;
   }
 
+  /** Hero 统计与栏目计数只用当前快照的真实条目，不填示例数字。 */
+  function renderHero(active: ReturnType<typeof activeDeals>): void {
+    if (ui.heroEyebrow) {
+      ui.heroEyebrow.textContent = snapshot
+        ? `每日滚动抓取运行中 · 全站 ${active.length} 条线索 · 更新于 ${formatTime(snapshot.fetchedAt)} 北京时间`
+        : "公开快照 · 正在读取线索…";
+    }
+    if (ui.statTotal) ui.statTotal.textContent = snapshot ? `${active.length} 条` : "— 条";
+    if (ui.statNew) ui.statNew.textContent = snapshot ? `${active.filter((item) => item.isNew).length} 条` : "— 条";
+    if (ui.statSources) ui.statSources.textContent = snapshot ? `${snapshot.sourceHealth.ok}/${snapshot.sourceHealth.total}` : "—";
+    if (ui.heroCategories) {
+      for (const tile of ui.heroCategories.querySelectorAll<HTMLButtonElement>("button[data-category]")) {
+        const category = tile.dataset.category!;
+        tile.setAttribute("aria-pressed", String(ui.category.value === category));
+        const count = tile.querySelector("span");
+        if (count) count.textContent = `${active.filter((item) => item.category === category).length} 条`;
+      }
+    }
+    if (ui.heroQuery && document.activeElement !== ui.heroQuery) ui.heroQuery.value = ui.query.value;
+  }
+
   /** 每次绘制重算留存和到期；保留被操作按钮的键盘焦点。 */
   function render(): void {
     if (disposed) return;
@@ -144,10 +178,12 @@ export function mountSnapshotViewer(root: HTMLElement): () => void {
     const focusAction = focused?.dataset.action;
     const focusUrl = focused?.dataset.url;
     if (!snapshot) {
+      renderHero([]);
       ui.count.textContent = loading ? "正在加载…" : "尚无可展示条目";
       ui.list.replaceChildren(emptyState(loading ? "正在加载线索…" : "快照暂时不可用", "读取公开快照后即可搜索、收藏和标记已领。"));
     } else {
       const active = activeDeals(snapshot, previous, now, status);
+      renderHero(active);
       const shown = selectDeals(snapshot, previous, filters(), personal, now, ui.onlyFavorites.checked, status);
       ui.count.textContent = `显示 ${shown.length} / ${active.length} 条 · 本轮新增 ${active.filter((item) => item.isNew).length} 条`;
       ui.list.replaceChildren(...(shown.length ? shown.map(renderItem) : [emptyState("没有符合条件的线索", "可以调整左侧筛选，或稍后重新读取快照。过期与超过七天的条目会自动移除。") ]));
@@ -210,6 +246,22 @@ export function mountSnapshotViewer(root: HTMLElement): () => void {
   }
 
   ui.category.replaceChildren(new Option("全部分类", "all"), ...CATEGORIES.map((category) => new Option(category, category)));
+  if (ui.heroCategories) {
+    for (const category of CATEGORIES) {
+      const tile = node("button", "taofai-category-tile");
+      tile.type = "button";
+      tile.dataset.category = category;
+      tile.setAttribute("aria-pressed", "false");
+      tile.append(node("strong", "", category), node("span", "", "— 条"));
+      tile.addEventListener("click", () => {
+        ui.category.value = ui.category.value === category ? "all" : category;
+        render();
+      }, { signal: listeners.signal });
+      ui.heroCategories.append(tile);
+    }
+  }
+  ui.heroQuery?.addEventListener("input", () => { ui.query.value = ui.heroQuery!.value; render(); }, { signal: listeners.signal });
+  ui.heroQuery?.closest("form")?.addEventListener("submit", (event) => event.preventDefault(), { signal: listeners.signal });
   for (const control of [ui.query, ui.source, ui.category, ui.onlyNew, ui.onlyFavorites, ui.showAll]) control.addEventListener("input", render, { signal: listeners.signal });
   ui.reset.addEventListener("click", () => {
     ui.query.value = "";
