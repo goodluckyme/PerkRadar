@@ -247,6 +247,8 @@ export function mountSnapshotViewer(root: HTMLElement): () => void {
 
   ui.category.replaceChildren(new Option("全部分类", "all"), ...CATEGORIES.map((category) => new Option(category, category)));
   if (ui.heroCategories) {
+    // 往返缓存恢复会重新挂载：先清掉上一轮栏目块，避免重复追加。
+    for (const tile of ui.heroCategories.querySelectorAll("button[data-category]")) tile.remove();
     for (const category of CATEGORIES) {
       const tile = node("button", "taofai-category-tile");
       tile.type = "button";
@@ -256,15 +258,22 @@ export function mountSnapshotViewer(root: HTMLElement): () => void {
       tile.addEventListener("click", () => {
         ui.category.value = ui.category.value === category ? "all" : category;
         render();
+        ui.list.scrollIntoView({ behavior: "smooth", block: "start" });
       }, { signal: listeners.signal });
       ui.heroCategories.append(tile);
     }
   }
   ui.heroQuery?.addEventListener("input", () => { ui.query.value = ui.heroQuery!.value; render(); }, { signal: listeners.signal });
-  ui.heroQuery?.closest("form")?.addEventListener("submit", (event) => event.preventDefault(), { signal: listeners.signal });
+  ui.heroQuery?.addEventListener("blur", () => { if (ui.heroQuery) ui.heroQuery.value = ui.query.value; }, { signal: listeners.signal });
+  ui.query.addEventListener("input", () => { if (ui.heroQuery && document.activeElement !== ui.heroQuery) ui.heroQuery.value = ui.query.value; }, { signal: listeners.signal });
+  ui.heroQuery?.closest("form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    ui.list.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, { signal: listeners.signal });
   for (const control of [ui.query, ui.source, ui.category, ui.onlyNew, ui.onlyFavorites, ui.showAll]) control.addEventListener("input", render, { signal: listeners.signal });
   ui.reset.addEventListener("click", () => {
     ui.query.value = "";
+    if (ui.heroQuery) ui.heroQuery.value = "";
     ui.source.value = "all";
     ui.category.value = "all";
     ui.onlyNew.checked = false;
